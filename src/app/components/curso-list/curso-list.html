@@ -1,0 +1,27 @@
+<h2>Lista de Cursos</h2>
+
+<div *ngIf="cursoService.getCursos().length === 0">
+  No hay cursos registrados.
+</div>
+
+<div *ngFor="let curso of cursoService.getCursos(); let i = index" class="curso-card">
+
+  <h3>{{ curso.nombre }}</h3>
+  <p>Duración: {{ curso.duracion }} horas</p>
+  <p>Nivel: {{ curso.nivel }}</p>
+
+  <p [ngClass]="curso.estado ? 'estado-activo' : 'estado-inactivo'">
+    Estado: {{ curso.estado ? 'Activo' : 'Inactivo' }}
+  </p>
+
+  <div class="botones">
+    <button (click)="cambiarEstado(i)">
+      {{ curso.estado ? 'Desactivar' : 'Activar' }}
+    </button>
+
+    <button (click)="eliminarCurso(i)">
+      Eliminar
+    </button>
+  </div>
+
+</div>
